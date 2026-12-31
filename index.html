@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kindle 横版看板 · A 版</title>
+<style>
+  body { margin: 0; padding: 24px; background: #f4f3ee; color: #161616;
+         font: 14px/1.7 -apple-system, "PingFang SC", sans-serif; }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 20px; font-weight: 500; margin: 0 0 4px; }
+  .meta { color: #777; margin-bottom: 16px; }
+  img { display: block; width: 100%; height: auto; border: 1px solid #c6c4bd; background: #fff; }
+  code { background: #e8e6df; padding: 2px 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Kindle 横版看板 · A 版</h1>
+  <div class="meta" id="meta">状态加载中…</div>
+  <img id="shot" src="screen.png" alt="Kindle 看板">
+  <p>插件图源地址：<code id="url"></code></p>
+</div>
+<script>
+  document.getElementById("url").textContent = location.origin + "/screen.png";
+  function refreshMeta() {
+    fetch("status.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function(r) { return r.json(); })
+      .then(function(d) {
+        document.getElementById("meta").textContent =
+          "最近生成（北京时间）：" + d.generated_at + " · " + d.width + "×" + d.height;
+        document.getElementById("shot").src = "screen.png?t=" + Date.now();
+      })
+      .catch(function() { document.getElementById("meta").textContent = "状态读取失败"; });
+  }
+  refreshMeta();
+  setInterval(refreshMeta, 60000);
+</script>
+</body>
+</html>
