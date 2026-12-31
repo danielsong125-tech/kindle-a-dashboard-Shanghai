@@ -7,10 +7,10 @@
 <style>
   :root {
     --paper: #ffffff;
-    --ink: #111111;
-    --sub: #4a4a4a;
-    --faint: #888888;
-    --line: #c9c7c0;
+    --ink: #000000;
+    --sub: #1b1b1b;
+    --faint: #3d3d3d;
+    --line: #9c9a94;
   }
   * { box-sizing: border-box; }
   html, body {
@@ -25,64 +25,65 @@
     display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column;
     position: relative; overflow: hidden; background: var(--paper);
   }
-  .top { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; -webkit-align-items: flex-start; align-items: flex-start; }
+  .top { display: none; }
   .brand { font-size: 13px; color: var(--sub); line-height: 1.35; letter-spacing: 0.04em; }
   .brand small { display: block; font-size: 10px; color: var(--faint); margin-top: 1px; letter-spacing: 0.01em; }
   .city-wrap { text-align: right; }
   .city { font-size: 15px; color: var(--ink); background: none; border: 0; border-bottom: 1px dashed var(--line); padding: 0 0 1px; font-family: inherit; }
   .city-hint { font-size: 9px; color: var(--faint); margin-top: 1px; }
 
-  .date-block { margin-top: 7px; }
-  .big-date { font-size: 46px; font-weight: 400; line-height: 1.05; letter-spacing: -0.03em; white-space: nowrap; }
-  .date-sub { font-size: 16px; color: var(--sub); margin-top: 4px; font-weight: 300; }
-  .lunar-line { font-size: 12px; color: var(--faint); margin-top: 2px; white-space: nowrap; }
+  .date-row { margin-top: 0; position: relative; display: -webkit-flex; display: flex; -webkit-align-items: flex-start; align-items: flex-start; }
+  .date-left { width: 265px; height: 128px; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; text-align: center; }
+  .big-date { font-size: 54px; font-weight: 500; line-height: 1.05; letter-spacing: -0.03em; white-space: nowrap; }
+  .date-sub { font-size: 18px; color: var(--sub); margin-top: 8px; font-weight: 400; }
+  .lunar-line { font-size: 14px; color: var(--faint); margin-top: 5px; white-space: nowrap; }
   .rule { height: 1px; background: var(--line); margin: 9px 0; }
 
-  .clock-block { height: 52px; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between; }
-  .clock { font-size: 48px; font-weight: 300; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1; }
-  .clock-meta { text-align: right; font-size: 11px; color: var(--faint); line-height: 1.45; }
+  .clock-wrap { position: absolute; left: 265px; top: -8px; text-align: left; }
+  .clock { font-size: 128px; font-weight: 400; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap; }
+  .clock-meta { display: none; }
 
-  .weather-row { display: -webkit-flex; display: flex; -webkit-align-items: flex-start; align-items: flex-start; }
-  .weather-left { width: 216px; -webkit-flex: 0 0 216px; flex: 0 0 216px; }
-  .weather-main { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; gap: 8px; }
-  .weather-icon { width: 46px; height: 46px; -webkit-flex: 0 0 46px; flex: 0 0 46px; margin-right: 0; }
-  .temp { font-size: 40px; font-weight: 300; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-  .weather-detail { margin-top: 5px; font-size: 13px; color: var(--sub); }
-  .weather-extra { margin-top: 2px; font-size: 10.5px; color: var(--faint); }
-  .fortune { border-left: 1px solid var(--line); padding-left: 11px; -webkit-flex: 1; flex: 1; min-width: 0; line-height: 1.35; }
-  .fortune-title { font-size: 12px; color: var(--ink); white-space: nowrap; }
-  .fortune-stars { font-size: 10.5px; color: var(--ink); margin-top: 2px; white-space: nowrap; }
-  .fortune-line { font-size: 10px; color: var(--sub); margin-top: 1px; white-space: nowrap; }
-  .fortune-note { font-size: 10px; color: var(--ink); margin-top: 2px; white-space: nowrap; }
-  .fortune-src { font-size: 8.5px; color: var(--faint); margin-top: 2px; white-space: nowrap; }
+  .weather-row { display: -webkit-flex; display: flex; -webkit-align-items: flex-start; align-items: flex-start; padding: 3px 0 4px; }
+  .weather-left { width: 265px; -webkit-flex: 0 0 265px; flex: 0 0 265px; text-align: center; }
+  .weather-main { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; gap: 14px; }
+  .weather-icon { width: 56px; height: 56px; -webkit-flex: 0 0 56px; flex: 0 0 56px; margin-right: 0; }
+  .temp { font-size: 52px; font-weight: 400; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .weather-detail { margin-top: 7px; font-size: 16px; color: var(--sub); font-weight: 500; }
+  .weather-extra { margin-top: 3px; font-size: 12.5px; color: var(--faint); }
+  .fortune { border-left: 1px solid var(--line); padding-left: 0; -webkit-flex: 1; flex: 1; min-width: 0; line-height: 1.4; text-align: center; }
+  .fortune-title { font-size: 15px; color: var(--ink); font-weight: 500; white-space: nowrap; }
+  .fortune-stars { font-size: 13px; color: var(--ink); margin-top: 4px; white-space: nowrap; }
+  .fortune-line { font-size: 12px; color: var(--sub); margin-top: 3px; white-space: nowrap; }
+  .fortune-note { font-size: 12px; color: var(--ink); margin-top: 3px; white-space: nowrap; }
+  .fortune-src { font-size: 12px; color: var(--ink); margin-top: 3px; white-space: nowrap; }
 
   .forecast { display: -webkit-flex; display: flex; margin-top: 0; }
-  .fc-item { -webkit-flex: 1; flex: 1; text-align: center; border-right: 1px solid #dcdad3; }
+  .fc-item { -webkit-flex: 1; flex: 1; text-align: center; border-right: 1px solid #c2c0b9; }
   .fc-item:last-child { border-right: 0; }
-  .fc-label { font-size: 11px; color: var(--sub); }
-  .fc-icon { width: 26px; height: 26px; margin: 4px auto 3px; display: block; }
-  .fc-temp { font-size: 10.5px; color: var(--sub); font-variant-numeric: tabular-nums; }
+  .fc-label { font-size: 12px; color: var(--sub); }
+  .fc-icon { width: 28px; height: 28px; margin: 4px auto 3px; display: block; }
+  .fc-temp { font-size: 11.5px; color: var(--sub); font-variant-numeric: tabular-nums; }
 
   .month-title { display: -webkit-flex; display: flex; -webkit-align-items: baseline; align-items: baseline; -webkit-justify-content: space-between; justify-content: space-between; }
-  .month-name { font-size: 24px; font-weight: 400; }
-  .month-meta { font-size: 11px; color: var(--faint); }
+  .month-name { font-size: 25px; font-weight: 500; }
+  .month-meta { font-size: 12px; color: var(--faint); }
   .month-rule { height: 1px; background: var(--line); margin: 7px 0 6px; }
   .weekdays { display: -webkit-flex; display: flex; margin-bottom: 4px; }
-  .weekdays span { -webkit-flex: 1; flex: 1; text-align: center; font-size: 13px; color: var(--sub); font-weight: 300; }
+  .weekdays span { -webkit-flex: 1; flex: 1; text-align: center; font-size: 13.5px; color: var(--sub); font-weight: 400; }
   .weekdays span:nth-child(6), .weekdays span:nth-child(7) { color: var(--faint); }
   .grid { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-flex: 1; flex: 1; min-height: 0; }
   .cell { width: 14.2857%; height: 16.6667%; -webkit-flex: none; flex: none; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; position: relative; }
   .cell-inner { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; min-width: 62px; padding: 3px 2px; border-radius: 6px; }
   .cell.today .cell-inner { background: var(--ink); color: var(--paper); }
-  .cell-num { font-size: 18px; line-height: 1.1; font-variant-numeric: tabular-nums; font-weight: 400; }
-  .cell-sub { font-size: 9.5px; color: var(--faint); margin-top: 2px; white-space: nowrap; }
+  .cell-num { font-size: 19px; line-height: 1.1; font-variant-numeric: tabular-nums; font-weight: 400; }
+  .cell-sub { font-size: 10px; color: var(--faint); margin-top: 2px; white-space: nowrap; }
   .cell.today .cell-sub { color: #e4e2db; }
   .cell-sub.qi { color: var(--ink); }
   .cell.today .cell-sub.qi { color: #ffffff; }
   .cell-sub.fest { color: var(--ink); }
   .cell.today .cell-sub.fest { color: #ffffff; }
-  .cell.out { opacity: 0.25; }
-  .footer { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 6px; display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; -webkit-align-items: center; align-items: center; font-size: 10.5px; color: var(--faint); }
+  .cell.out { opacity: 0.42; }
+  .footer { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 6px; display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; -webkit-align-items: center; align-items: center; font-size: 11px; color: var(--faint); }
 
   .panel { display: none; position: absolute; left: 0; top: 0; width: 600px; height: 800px; background: var(--paper); padding: 40px; z-index: 10; }
   .panel.open { display: block; }
@@ -110,17 +111,16 @@
     </div>
   </div>
 
-  <div class="date-block">
-    <div class="big-date" id="bigDate">12月31日</div>
-    <div class="date-sub" id="dateSub">2026年 · 星期四</div>
-    <div class="lunar-line" id="lunarLine">农历冬月廿三 · 丙午年</div>
-  </div>
-
-  <div class="rule"></div>
-
-  <div class="clock-block">
-    <div class="clock" id="clock">10:16</div>
-    <div class="clock-meta">北京时间<br><span id="clockSec">--</span></div>
+  <div class="date-row">
+    <div class="date-left">
+      <div class="big-date" id="bigDate">12月31日</div>
+      <div class="date-sub" id="dateSub">2026年 · 星期四</div>
+      <div class="lunar-line" id="lunarLine">农历冬月廿三 · 丙午年</div>
+    </div>
+    <div class="clock-wrap">
+      <div class="clock" id="clock">14:16</div>
+    </div>
+    <div class="clock-meta"><span id="clockSec"></span></div>
   </div>
 
   <div class="rule"></div>
@@ -343,7 +343,7 @@ function drawFortune(live) {
     s = live || snap.sign,
     o = snap.ox;
   var detail = live ? "爱" + live.love + " 事" + live.work + " 财" + live.money : "宜 " + s.yi + " · 忌 " + s.ji;
-  document.getElementById("fortune").innerHTML = '<div class="fortune-title">水瓶座 ' + s.score + ' · 属牛 ' + o.score + '</div>' + '<div class="fortune-stars">综合 ' + s.stars + ' · ' + o.stars + '</div>' + '<div class="fortune-line">' + detail + '</div>' + '<div class="fortune-note">星座：' + s.comment + '</div>' + '<div class="fortune-note">生肖：' + o.comment + '</div>' + '<div class="fortune-src">幸运 ' + s.color + ' · ' + s.number + (live ? ' · 实时联网' : ' · 联网快照 ' + snap.date.slice(5)) + '</div>';
+  document.getElementById("fortune").innerHTML = '<div class="fortune-title">水瓶座 ' + s.score + ' · 属牛 ' + o.score + '</div>' + '<div class="fortune-stars">综合 ' + s.stars + ' · ' + o.stars + '</div>' + '<div class="fortune-line">' + detail + '</div>' + '<div class="fortune-note">星座：' + s.comment + '</div>' + '<div class="fortune-note">生肖：' + o.comment + '</div>' + '<div class="fortune-note">幸运：' + s.color + ' · ' + s.number + '</div>';
 }
 function getJSON(url, timeout, ok, fail) {
   var xhr;
