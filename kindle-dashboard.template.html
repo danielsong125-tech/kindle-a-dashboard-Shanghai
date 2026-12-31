@@ -391,7 +391,7 @@ function drawFortune(live) {
     s = live || snap.sign,
     o = snap.ox;
   var detail = live ? "爱" + live.love + " 事" + live.work + " 财" + live.money : "宜 " + s.yi + " · 忌 " + s.ji;
-  document.getElementById("fortune").innerHTML = '<div class="fortune-title">水瓶座 ' + s.score + ' · 属牛 ' + o.score + '</div>' + '<div class="fortune-stars">综合 ' + s.stars + ' · ' + o.stars + '</div>' + '<div class="fortune-line">' + detail + '</div>' + '<div class="fortune-note">座：' + s.comment + '</div>' + '<div class="fortune-note">牛：' + o.comment + '</div>' + '<div class="fortune-src">幸运 ' + s.color + ' · ' + s.number + (live ? ' · 实时联网' : ' · 联网快照 ' + snap.date.slice(5)) + '</div>';
+  document.getElementById("fortune").innerHTML = '<div class="fortune-title">水瓶座 ' + s.score + ' · 属牛 ' + o.score + '</div>' + '<div class="fortune-stars">综合 ' + s.stars + ' · ' + o.stars + '</div>' + '<div class="fortune-line">' + detail + '</div>' + '<div class="fortune-note">星座：' + s.comment + '</div>' + '<div class="fortune-note">生肖：' + o.comment + '</div>' + '<div class="fortune-src">幸运 ' + s.color + ' · ' + s.number + (live ? ' · 实时联网' : ' · 联网快照 ' + snap.date.slice(5)) + '</div>';
 }
 function getJSON(url, timeout, ok, fail) {
   var xhr;

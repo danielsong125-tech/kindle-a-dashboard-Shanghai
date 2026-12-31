@@ -4,10 +4,10 @@
 
 ## 图源地址
 
-`https://danielsong125-tech.github.io/kindle-a-dashboard-shanghai/screen.png`
+`https://danielsong125-tech.github.io/kindle-a-dashboard-Shanghai/screen.png`
 
-状态页：`https://danielsong125-tech.github.io/kindle-a-dashboard-shanghai/`
-机器状态：`https://danielsong125-tech.github.io/kindle-a-dashboard-shanghai/status.json`
+状态页：`https://danielsong125-tech.github.io/kindle-a-dashboard-Shanghai/`
+机器状态：`https://danielsong125-tech.github.io/kindle-a-dashboard-Shanghai/status.json`
 
 ## Kindle / KOReader 端设置
 
