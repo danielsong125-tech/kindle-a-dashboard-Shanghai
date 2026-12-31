@@ -41,10 +41,10 @@ jobs:
           npm install --no-save lunar-javascript@1.8.3
           node tools/gen_lunar.js kindle-dashboard.template.html kindle-dashboard.html
 
-      - name: Install CJK fonts
+      - name: Install CJK fonts and Pillow
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq fonts-noto-cjk
+          sudo apt-get install -y -qq fonts-noto-cjk python3-pil
 
       - id: chrome
         uses: browser-actions/setup-chrome@v1
@@ -67,10 +67,34 @@ jobs:
           echo "rendered screen.png: ${SIZE} bytes (${WIDTH}x${HEIGHT})"
           test "$SIZE" -gt 15000
 
+      - name: Render K4 portrait PNG (600x800)
+        env:
+          CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
+        run: |
+          node tools/gen_lunar.js k4-dashboard.template.html k4-dashboard.html
+          "$CHROME_BIN" \
+            --headless=new --no-sandbox --disable-gpu --hide-scrollbars \
+            --disable-dev-shm-usage --force-device-scale-factor=1 \
+            --window-size=600,800 \
+            --virtual-time-budget=12000 \
+            --screenshot=screen-k4-raw.png \
+            "file://${GITHUB_WORKSPACE}/k4-dashboard.html?overlay=1"
+          python3 - <<'PY'
+          from PIL import Image
+          im = Image.open("screen-k4-raw.png").convert("L")
+          assert im.size == (600, 800), im.size
+          im.save("screen-k4.png", optimize=True)
+          PY
+          test -s screen-k4.png
+          SIZE=$(stat -c%s screen-k4.png)
+          echo "rendered screen-k4.png: ${SIZE} bytes (600x800 grayscale)"
+          test "$SIZE" -gt 10000
+
       - name: Assemble Pages site
         run: |
           mkdir -p _site
           cp screen.png _site/screen.png
+          cp screen-k4.png _site/screen-k4.png
           cp index.html _site/index.html
           python3 - <<'PY'
           import datetime, json, os
@@ -80,6 +104,8 @@ jobs:
               "status": "ok",
               "width": os.environ["WIDTH"],
               "height": os.environ["HEIGHT"],
+              "k4_width": "600",
+              "k4_height": "800",
               "source": "kindle-dashboard.template.html (A 版)"
           }
           with open("_site/status.json", "w", encoding="utf-8") as f:
